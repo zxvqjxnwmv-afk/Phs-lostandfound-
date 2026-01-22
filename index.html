@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>School Lost & Found (Static)</title>
+  <link rel="stylesheet" href="static/css/site.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@600;700;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0b1226">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#/">
+        <img id="site-logo" src="static/assets/phs_logo.jpg" alt="Pensacola High logo">
+        <span class="brand-text">Pensacola High Lost &amp; Found</span>
+      </a>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="#/">Home</a>
+        <a href="#/submit">Report Found Item</a>
+        <a href="#/browse">Browse Items</a>
+        <a href="#/report-lost">Report Lost Item</a>
+        <a href="#/help">Help</a>
+      </nav>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="navDropdown" aria-label="Open navigation menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <section class="hero" aria-label="Hero">
+      <div class="hero-content reveal">
+        <h1>Find it. Report it. Reunite faster.</h1>
+        <p class="hero-quote">Lost something at school? Our community-powered Lost &amp; Found reunites items with owners faster using photos, smart search, and instant notifications.</p>
+        <div class="hero-cta">
+          <a class="cta-btn primary float" href="#/report-lost">
+            <span class="cta-ic"><img src="static/assets/icon-search.svg" alt=""></span>
+            <span class="cta-label">Report a Lost Item</span>
+          </a>
+          <a class="cta-btn secondary float" href="#/submit">
+            <span class="cta-ic"><img src="static/assets/icon-camera.svg" alt=""></span>
+            <span class="cta-label">Report Found Item</span>
+          </a>
+        </div>
+        <a class="browse-large-btn" href="#/browse">Browse Lost/Found Items</a>
+        <div class="hero-meta" aria-hidden="true">
+          <div class="meta-pill">Safe • Fast • Trusted</div>
+        </div>
+      </div>
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="visual-card">
+          <img src="static/assets/pensacola_img.jpg" alt="Pensacola High School">
+        </div>
+      </div>
+      <!-- hero wave removed to avoid overlay -->
+    </section>
+
+    <section class="stats reveal" aria-label="Quick stats">
+      <div class="stat card">
+        <div class="num" data-target="128">0</div>
+        <div class="muted">Items Recovered</div>
+      </div>
+      <div class="stat card">
+        <div class="num" data-target="342">0</div>
+        <div class="muted">Reports Filed</div>
+      </div>
+      <div class="stat card">
+        <div class="num" data-target="24">0</div>
+        <div class="muted">Active Volunteers</div>
+      </div>
+    </section>
+
+    <section class="showcase reveal" aria-label="Showcase">
+      <div class="showcase-grid">
+        <article class="card feature-card">
+          <div class="feature-ic"><img src="static/assets/icon-search.svg" alt="search" width="36" height="36"></div>
+          <h3>Easily Searchable</h3>
+          <p class="muted">Find items by category, color, or photo. Quick filters get you instant results.</p>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-ic"><img src="static/assets/icon-camera.svg" alt="camera" width="36" height="36"></div>
+          <h3>Photo-first Reports</h3>
+          <p class="muted">Upload photos to increase match accuracy and speed reunions.</p>
+        </article>
+        <article class="card feature-card">
+          <div class="feature-ic"><img src="static/assets/icon-bell.svg" alt="notifications" width="36" height="36"></div>
+          <h3>Instant Alerts</h3>
+          <p class="muted">Get notifications when items that match your report appear.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery reveal" aria-label="Gallery">
+      <h2>Community Highlights</h2>
+      <div class="carousel">
+        <div class="carousel-track">
+          <div class="carousel-item card">
+            <img src="static/assets/phs_logo.jpg" alt="Event">
+            <div>
+              <h4>Student Helpers</h4>
+              <p class="muted">Volunteers returning items every week.</p>
+            </div>
+          </div>
+          <div class="carousel-item card">
+            <img src="static/assets/phs_logo.jpg" alt="Item">
+            <div>
+              <h4>Secure Storage</h4>
+              <p class="muted">Items logged and kept safe until pickup.</p>
+            </div>
+          </div>
+          <div class="carousel-item card">
+            <img src="static/assets/phs_logo.jpg" alt="Volunteer">
+            <div>
+              <h4>Volunteer Drives</h4>
+              <p class="muted">Monthly drives to recruit student volunteers.</p>
+            </div>
+          </div>
+          <div class="carousel-item card">
+            <img src="static/assets/phs_logo.jpg" alt="Awards">
+            <div>
+              <h4>Recognition</h4>
+              <p class="muted">Thank-you awards for top helpers each semester.</p>
+            </div>
+          </div>
+        </div>
+        <!-- arrows removed: swipe to navigate -->
+        <div class="carousel-dots" aria-hidden="false"></div>
+      </div>
+    </section>
+
+    <section class="cta reveal" aria-label="Call to Action">
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+        <div>
+          <h3 style="margin:0;color:var(--brand-primary)">Help us keep items found</h3>
+          <p class="muted">Report found items, volunteer to help, or check the latest reports.</p>
+        </div>
+        <div style="display:flex;gap:12px">
+          <a class="btn" href="#/submit">Report an Item</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">&copy; <span id="year"></span> School Lost &amp; Found (Demo)</div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://unpkg.com/three@0.161.0/build/three.min.js"></script>
+  <script src="static/js/site.js"></script>
+  <script src="static/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+{% block content %}
+  <article class="item-detail">
+    <h1>{{item.title}}</h1>
+    {% if item.image %}
+      <img src="/uploads/{{item.image}}" alt="Photo of {{item.title}}">
+    {% endif %}
+    <p class="muted">Found: {{item.location or 'Unknown'}} • {{item.found_date or 'Date unknown'}}</p>
+    <p>{{item.description}}</p>
+  </article>
+  <section>
+    <h2>Claim or Inquire</h2>
+    <form method="post" class="form">
+      <label>Your name<input name="name" required></label>
+      <label>Your email<input name="email" type="email" required></label>
+      <label>Message<textarea name="message"></textarea></label>
+      <button type="submit">Send Claim</button>
+    </form>
+  </section>
+  <section>
+    <h3>Previous Claims</h3>
+    {% for c in claims %}
+      <div class="claim">
+        <strong>{{c.name}}</strong> ({{c.email}}) • {{c.created_at}}
+        <p>{{c.message}}</p>
+      </div>
+    {% else %}
+      <p>No claims yet.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

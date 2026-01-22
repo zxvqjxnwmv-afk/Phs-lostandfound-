@@ -1,0 +1,12 @@
+{% extends 'layout.html' %}
+{% block content %}
+  <h1>Report a Found Item</h1>
+  <form method="post" enctype="multipart/form-data" class="form">
+    <label>Title<input name="title" required></label>
+    <label>Description<textarea name="description"></textarea></label>
+    <label>Location<input name="location"></label>
+    <label>Found Date<input type="date" name="found_date"></label>
+    <label>Photo<input type="file" name="image" accept="image/*"></label>
+    <button type="submit">Submit</button>
+  </form>
+{% endblock %}

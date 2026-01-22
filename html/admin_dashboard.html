@@ -1,0 +1,36 @@
+{% extends 'layout.html' %}
+{% block content %}
+  <h1>Admin Dashboard</h1>
+  <p><a href="/admin/logout">Logout</a></p>
+  <section>
+    <h2>Items</h2>
+    <table class="admin-table">
+      <thead><tr><th>ID</th><th>Title</th><th>Approved</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for it in items %}
+          <tr>
+            <td>{{it.id}}</td>
+            <td><a href="{{ url_for('item_detail', item_id=it.id) }}">{{it.title}}</a></td>
+            <td>{{it.approved}}</td>
+            <td>
+              {% if not it.approved %}
+                <a href="{{ url_for('admin_approve', item_id=it.id) }}">Approve</a>
+              {% endif %}
+              <a href="{{ url_for('admin_delete', item_id=it.id) }}">Delete</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Claims</h2>
+    <ul>
+      {% for c in claims %}
+        <li>{{c.name}} on item {{c.item_id}} — {{c.email}} — {{c.message}}</li>
+      {% else %}
+        <li>No claims</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

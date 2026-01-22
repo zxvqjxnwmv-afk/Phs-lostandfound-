@@ -1,0 +1,22 @@
+{% extends 'layout.html' %}
+{% block content %}
+  <h1>Welcome to the School Lost & Found</h1>
+  <form method="get" action="/">
+    <input aria-label="Search" type="search" name="q" placeholder="Search items..." value="{{q}}">
+    <button type="submit">Search</button>
+  </form>
+  <section class="grid">
+    {% for item in items %}
+      <article class="card">
+        {% if item.image %}
+          <a href="{{ url_for('item_detail', item_id=item.id) }}"><img src="/uploads/{{item.image}}" alt="Photo of {{item.title}}"></a>
+        {% endif %}
+        <h2><a href="{{ url_for('item_detail', item_id=item.id) }}">{{item.title}}</a></h2>
+        <p class="muted">Found: {{item.location or 'Unknown'}} • {{item.found_date or 'Date unknown'}}</p>
+        <p>{{item.description[:140]}}</p>
+      </article>
+    {% else %}
+      <p>No items found.</p>
+    {% endfor %}
+  </section>
+{% endblock %}
